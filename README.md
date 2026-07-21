@@ -24,7 +24,7 @@ Built with modern digital branding in mind, it leverages native 2D rendering to 
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/yourusername/socialcanvas.git
+git clone https://github.com/swastik2828/socialcanvas.git
 cd socialcanvas
 ```
 
