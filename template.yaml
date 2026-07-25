@@ -1,0 +1,54 @@
+canvas:
+  width: 1200
+  height: 630
+
+output:
+  file: "output.png"
+
+theme:
+  background_image: "dark_neon_glow.jpeg"
+  accent: "#00E5FF"
+  primary_text: "#FFFFFF"
+  secondary_text: "#A78BFA"
+
+layout:
+  padding: 72
+  safe_area:
+    x: 88
+    y: 72
+    width: 1024
+    height: 486
+
+title:
+  text: "Swastik Singh"
+  font: "assets/fonts/static/Roboto-Bold.ttf"
+  size: 76
+  x: 320
+  y: 220
+  max_width: 760
+  line_spacing: 1.05
+
+subtitle:
+  text: "Full-stack web developer • Golang developer • UI/UX builder"
+  font: "assets/fonts/static/Roboto-Regular.ttf"
+  size: 28
+  x: 324
+  y: 300
+  max_width: 760
+  line_spacing: 1.25
+
+summary:
+  text: "Building fast, modern, and polished digital experiences with clean architecture and thoughtful design."
+  font: "assets/fonts/static/Roboto-Light.ttf"
+  size: 24
+  x: 324
+  y: 360
+  max_width: 680
+  line_spacing: 1.3
+
+logo:
+  path: "logo.jpg"
+  x: 108
+  y: 128
+  width: 180
+  height: 180
