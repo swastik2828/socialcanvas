@@ -1,22 +1,22 @@
 # SocialCanvas CLI 🎨
 
-![Go Version](https://img.shields.io/badge/Go-1.20+-00ADD8?style=for-the-badge&logo=go)
+![Go Version](https://img.shields.io/badge/Go-1.25+-00ADD8?style=for-the-badge&logo=go)
 ![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-1.0.0-success?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-2.0-success?style=for-the-badge)
 
-**SocialCanvas CLI** is a blazing-fast, dependency-free command-line application written in Go that generates professional, high-quality social media graphics directly from your terminal. 
+**SocialCanvas CLI** is a Go-based image generation tool for building polished social media graphics from the terminal. It renders high-quality PNGs using the native GG renderer and supports YAML-driven composition, custom backgrounds, typography, logos, and dark neon-inspired themes.
 
-Built with modern digital branding in mind, it leverages native 2D rendering to produce stunning visuals featuring **glassmorphism**, **gradient meshes**, and **neon glow effects**. 
+The current version focuses on a streamlined workflow: define a template in YAML, point the renderer at your assets, and generate a production-ready banner or profile card in a single command.
 
 ---
 
-## ✨ Features
+## ✨ What’s New in v2
 
-- **Zero External Dependencies:** No cloud APIs, no subscriptions, no headless browsers. It renders natively using Go.
-- **Premium Aesthetics:** Out-of-the-box support for futuristic, dark-mode styling with translucent glass cards and electric accents.
-- **Smart Typography:** Automatic text wrapping, font scaling, and alignment for pristine title and subtitle layouts.
-- **Platform Ready:** Pixel-perfect templates for **LinkedIn**, **Twitter/X**, **Instagram**, and **YouTube**.
-- **Branding Support:** Instantly drop in custom backgrounds and company logos.
+- **YAML-driven layouts** for titles, subtitles, summaries, logos, and safe-area positioning
+- **Background image support** using a local image file such as `dark_neon_glow.jpeg`
+- **Flexible theme colors** for accent, title, and subtitle text
+- **Canvas-aware safe-area rendering** so content stays inside the background frame
+- **PNG export** with polished overlays and clear text hierarchy
 
 ---
 
@@ -28,88 +28,132 @@ git clone https://github.com/swastik2828/socialcanvas.git
 cd socialcanvas
 ```
 
-### 2. Download Required Fonts
-SocialCanvas requires standard `.ttf` fonts to render text beautifully. 
-Create an `assets/fonts/` directory and download your preferred fonts (e.g., Inter or Roboto):
+### 2. Install dependencies
 ```bash
-mkdir -p assets/fonts
-curl -o assets/fonts/bold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/inter/static/Inter-Bold.ttf
-curl -o assets/fonts/regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/inter/static/Inter-Regular.ttf
+go mod download
 ```
 
 ### 3. Build the binary
 ```bash
-go build -o socialcanvas cmd/socialcanvas/main.go
+go build -o socialcanvas ./cmd/socialcanvas
 ```
 
 ---
 
 ## 🛠️ Usage
 
-### Generate a Graphic
-The `generate` command is the core engine of SocialCanvas. 
+### Generate an image from a YAML template
+The current workflow uses a configuration file:
 
 ```bash
-./socialcanvas generate \
-  --title "Building a Premium CLI in Go" \
-  --subtitle "Zero dependencies. 100% pure glassmorphism and neon rendering." \
-  --author "TechSpread" \
-  --logo logo.png \
-  --template linkedin \
-  --theme cyber \
-  --output premium_showcase.png
+./socialcanvas -config template.yaml
 ```
 
-### Available Flags
+Example template:
+```yaml
+canvas:
+  width: 1200
+  height: 630
 
-| Flag | Short | Required | Description |
-|------|-------|----------|-------------|
-| `--title` | `-t` | **Yes** | The main heading of your post |
-| `--template` | | **Yes** | `linkedin`, `twitter`, `instagram`, `youtube` |
-| `--subtitle` | `-s` | No | Secondary text below the title |
-| `--author` | `-a` | No | Name or handle for the footer |
-| `--theme` | | No | `cyber`, `midnight`, `dark` (Default: cyber) |
-| `--logo` | | No | Path to a `.png` logo file |
-| `--background`| | No | Path to a custom background image |
-| `--output` | `-o` | No | Output file path (Default: `output/post.png`) |
+theme:
+  background_image: "dark_neon_glow.jpeg"
+  accent: "#00E5FF"
+  primary_text: "#FFFFFF"
+  secondary_text: "#A78BFA"
 
-### Explore Templates & Themes
-List all built-in dimensions and color palettes:
-```bash
-./socialcanvas templates
+layout:
+  padding: 72
+  safe_area:
+    x: 88
+    y: 72
+    width: 1024
+    height: 486
+
+title:
+  text: "Swastik Singh"
+  font: "assets/fonts/static/Roboto-Bold.ttf"
+  size: 76
+  x: 320
+  y: 220
+
+subtitle:
+  text: "Full-stack web developer • Golang developer • UI/UX builder"
+  font: "assets/fonts/static/Roboto-Regular.ttf"
+  size: 28
+  x: 324
+  y: 300
+
+summary:
+  text: "Building fast, modern, and polished digital experiences with clean architecture and thoughtful design."
+  font: "assets/fonts/static/Roboto-Light.ttf"
+  size: 24
+  x: 324
+  y: 360
+
+logo:
+  path: "logo.jpg"
+  x: 108
+  y: 128
+  width: 180
+  height: 180
+```
+
+### Output
+The rendered image is written to the configured output path, defaulting to:
+```text
+output.png
 ```
 
 ---
 
-## 📂 Project Structure
+## 📁 Project Structure
 
 ```text
 socialcanvas/
 ├── cmd/
 │   └── socialcanvas/
-│       └── main.go           # CLI Entrypoint
+│       └── main.go                 # Entry point for the CLI
 ├── internal/
-│   ├── cli/                  # Cobra command definitions
-│   ├── models/               # Themes and Templates structures
-│   └── render/               # Core gg rendering engine (Glassmorphism, Text Wrapping)
+│   ├── asset/                     # Image loading and caching
+│   ├── cli/                       # Cobra command definitions
+│   ├── components/                # Reusable renderable components
+│   ├── export/                    # PNG export logic
+│   ├── layout/                    # Layout helpers
+│   ├── models/                    # Template/theme definitions
+│   ├── render/                    # Core GG-based image rendering engine
+│   ├── theme/                     # Theme helpers
+│   └── typography/                # Typography rendering helpers
 ├── assets/
-│   └── fonts/                # .ttf font files (bold.ttf, regular.ttf)
-├── output/                   # Default output directory
+│   ├── fonts/                     # Local font files used for rendering
+│   └── static/                    # Any bundled static assets
+├── output/                        # Generated images
+├── template.yaml                  # Example YAML configuration
 ├── go.mod
 └── go.sum
 ```
 
 ---
 
-## 🗺️ Roadmap (V2)
+## 🧩 Supported Configuration
 
-- [ ] **Batch Generation:** Read from a `.csv` file to generate multiple graphics simultaneously.
-- [ ] **YAML Configuration:** Define complex layouts and brand guidelines via a config file.
-- [ ] **SVG Export:** Support vector graphics output alongside PNG.
-- [ ] **Docker Image:** Run generation seamlessly in CI/CD pipelines.
+The renderer currently supports:
+
+- `canvas.width` and `canvas.height`
+- `theme.background_image`, `accent`, `primary_text`, and `secondary_text`
+- `layout.padding` and `layout.safe_area`
+- `title`, `subtitle`, `summary`, and `logo` sections with positioning and size values
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] Batch generation from files or datasets
+- [ ] More reusable templates and presets
+- [ ] SVG export support
+- [ ] Docker-based rendering workflow
 
 ---
 
 ## 🤝 Contributing
-Contributions, issues, and feature requests are welcome! 
-Feel free to check the [issues page](https://github.com/swastik2828/socialcanvas/issues).
+
+Contributions, bug reports, and feature requests are welcome. Feel free to open an issue or submit a pull request.
